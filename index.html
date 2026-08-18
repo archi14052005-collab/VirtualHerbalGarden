@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Herbal Garden</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🌿 Herbal Garden</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#plants">Plants</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button id="darkBtn">🌙</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Welcome to Virtual Herbal Garden</h1>
+        <p>Learn about useful medicinal plants and their health benefits.</p>
+        <a href="#plants" class="btn">Explore Plants</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2>About This Project</h2>
+        <p>
+            This website provides information about medicinal plants such as
+            Tulsi, Neem, and Aloe Vera. It is developed using HTML, CSS, and
+            JavaScript to create a simple and responsive educational website.
+        </p>
+    </section>
+
+    <!-- Plants Section -->
+    <section id="plants" class="plants-section">
+        <h2>Medicinal Plants</h2>
+        <p class="counter">Total Plants: <span id="plantCount">5</span></p>
+        <input type="text" id="searchBox" placeholder="Search a plant...">
+        <!-- Add New Plant Form -->
+        <div class="add-plant">
+            <h3>Add New Plant</h3>
+
+            <input type="text" id="plantName" placeholder="Plant Name">
+
+            <input type="text" id="plantBenefit" placeholder="Plant Benefit">
+
+            <input type="text" id="plantImage" placeholder="Image URL (optional)">
+
+            <button onclick="addPlant()">Add Plant</button>
+        </div>
+        <p id="notFoundMsg" class="not-found"></p>
+
+        <div class="garden">
+
+            <div class="card plant-card">
+                <img src="images/tulsi.png" alt="Tulsi">
+                <span class="badge">Popular</span>
+                <h3>Tulsi</h3>
+                <p>Improves immunity and helps in cold and cough relief.</p>
+                <button onclick="showBenefit('Tulsi boosts immunity and reduces stress.')">
+                    Show Benefit
+                </button>
+                <button
+                    onclick="openModal('Tulsi','images/tulsi.png','Boosts immunity, reduces stress, helps in cold and cough.','Tulsi tea can be consumed daily in small amounts.','Do not consume excessive amounts during pregnancy without medical advice.')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="card plant-card">
+                <img src="images/neem.png" alt="Neem">
+                <span class="badge">Natural</span>
+                <h3>Neem</h3>
+                <p>Useful for skin care and has antibacterial properties.</p>
+                <button onclick="showBenefit('Neem helps fight bacteria and keeps skin healthy.')">
+                    Show Benefit
+                </button>
+                <button
+                    onclick="openModal('Neem','images/neem.png','Has antibacterial and antifungal properties, useful for skin care.','Neem leaves can be used in face packs and herbal water.','Avoid excessive oral consumption of neem products.')">
+                    View Details
+                </button>
+            </div>
+
+            <div class="card plant-card">
+                <img src="images/aloevera.png" alt="Aloe Vera">
+                <span class="badge">Skin Care</span>
+                <h3>Aloe Vera</h3>
+                <p>Keeps skin healthy and supports digestion and hydration.</p>
+                <button onclick="showBenefit('Aloe Vera is good for skin and digestion.')">
+                    Show Benefit
+                </button>
+                <button
+                    onclick="openModal('Aloe Vera','images/aloevera.png','Keeps skin healthy, supports digestion and hydration.','Fresh aloe vera gel can be applied to the skin or mixed in drinks.','Use only properly cleaned aloe vera gel and avoid overconsumption.')">
+                    View Details
+                </button>
+            </div>
+            <!-- Mint Card -->
+            <div class="card plant-card">
+                <img src="images/mint.png" alt="Mint">
+                <span class="badge">Cooling</span>
+                <h3>Mint (Pudina)</h3>
+                <p>Mint helps in digestion, provides freshness, and relieves stomach discomfort.</p>
+
+                <button onclick="showBenefit('Mint improves digestion and gives a cooling effect.')">
+                    Show Benefit
+                </button>
+
+                <button
+                    onclick="openModal('Mint','images/mint.png','Improves digestion, reduces nausea, and provides freshness.','Mint leaves can be added to water, tea, or chutney.','People with acid reflux should avoid excessive mint consumption.')">
+                    View Details
+                </button>
+            </div>
+
+            <!-- Turmeric Card -->
+            <div class="card plant-card">
+                <img src="images/turmeric.png" alt="Turmeric">
+                <span class="badge">Healing</span>
+                <h3>Turmeric (Haldi)</h3>
+                <p>Turmeric has anti-inflammatory properties and is useful for immunity and wound healing.</p>
+
+                <button onclick="showBenefit('Turmeric supports immunity and helps reduce inflammation.')">
+                    Show Benefit
+                </button>
+
+                <button
+                    onclick="openModal('Turmeric','images/turmeric.png','Reduces inflammation, supports immunity, and helps in healing.','Turmeric milk or turmeric tea can be consumed in moderate amounts.','Avoid excessive intake if you have gallbladder or blood-thinning medication issues.')">
+                    View Details
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2>Contact</h2>
+        <p>Email: herbalgarden@example.com</p>
+    </section>
+    <!-- Plant Detail Modal -->
+    <div id="plantModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+
+            <img id="modalImg" src="" alt="Plant">
+
+            <h2 id="modalTitle"></h2>
+
+            <h3>Medicinal Uses</h3>
+            <p id="modalUses"></p>
+
+            <h3>How to Use</h3>
+            <p id="modalUsage"></p>
+
+            <h3>Precautions</h3>
+            <p id="modalPrecautions"></p>
+        </div>
+    </div>
+    <footer class="footer">
+        <p>🌿 Virtual Herbal Garden | Created by Archi Mishra</p>
+        <p>HTML | CSS | JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
